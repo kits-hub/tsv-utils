@@ -13,17 +13,15 @@ int skip_main(int argc, char *argv[]){
 
         fprintf(stderr, "\nUsage: tsv-utils skip [options] <tsv>\n\n");
         fprintf(stderr, "Options:\n");
-        fprintf(stderr, "   -p STR  drop lines start with \"STR\", skip first line. [#] \n");
+        fprintf(stderr, "   -p STR  drop lines start with \"STR\", skip first line. [#] \n\n");
         return 1;
     
     }  
 
     kstring_t kt = {0, 0, 0};
     kstring_t kz = {0, 0, 0};
-    int skip, len, *fields, n;
+    int len, *fields, n;
     
-    skip = 0;
-
     gzFile fp;
     fp = strcmp(argv[ optind ], "-")? gzopen(argv[ optind ], "r") : gzdopen(fileno(stdin), "r");
 
@@ -31,6 +29,10 @@ int skip_main(int argc, char *argv[]){
            
         kstream_t *ks;
         ks = ks_init(fp);
+
+        if( ks_getuntil(ks, '\n', &kt, 0) >=  0 ){
+            printf("%s\n", kt.s);
+        }
 
         while(ks_getuntil(ks, '\n', &kt, 0) >=  0){
            
@@ -40,14 +42,9 @@ int skip_main(int argc, char *argv[]){
             fields = ksplit(&kt, '\t', &n);
             len = (strcmp("#", pat) == 0) ? 1 : fields[1];
 
-            if(strncmp(kt.s, pat, len) == 0){
-                if( !skip ){
-                    printf("%s\n", kz.s);
-                    ++skip;
-                }
-                continue;
-            }
+            if(strncmp(kt.s, pat, len) == 0) continue;
             printf("%s\n", kz.s);
+        
         }
 
         ks_destroy(ks);

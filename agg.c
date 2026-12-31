@@ -45,7 +45,7 @@ int agg_main(int argc, char *argv[]){
         fprintf(stderr, "\nUsage: tsv-utils agg [options] [label:text ...]\n\n");
         fprintf(stderr, "Options:\n");
         fprintf(stderr, "  -k STR  the keys fields pattern: 1:2:3, default: [1];\n");
-        fprintf(stderr, "  -t STR  the titles for keys: key_1:key_2:key_3, default: [catalog];\n");
+        fprintf(stderr, "  -t STR  the titles for keys: key_1:key_2:key_3, default: [entry];\n");
         fprintf(stderr, "  -c INT  the target column default: [2];\n");
         fprintf(stderr, "  -p CHAR placehold for missing value: default ['0'];\n");
         fprintf(stderr, "  -d STR  delimiter between same key, default: [\\cA]\n");
@@ -184,7 +184,7 @@ void agg_print_title( opt_t *opt, int n_fields,  kstring_t *kt){
     int i;
     fputs("#", stdout);
     if(opt->titles == NULL){
-        (n_fields == 0) ? fputs("catalog", stdout) :
+        (n_fields == 0) ? fputs("entry", stdout) :
                           fputs("key_1", stdout);
 
         for (i = 1; i <= n_fields; ++i) printf("\tkey_%d", i + 1 );

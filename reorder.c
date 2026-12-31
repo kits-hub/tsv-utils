@@ -54,7 +54,7 @@ int reorder_main(int argc, char *argv[]){
     if( fp ){
         ks  = ks_init(fp);
         kstring_t  kk  = {0, 0, 0};
-        
+
         while( ks_getuntil( ks, '\n', &kt, 0) >=  0){
             
             if( kt.l == 0 ) continue;
@@ -73,7 +73,7 @@ int reorder_main(int argc, char *argv[]){
             kh_key(map, k) = strdup(kt.s + fields[T]);
             kh_val(map, k) = strdup(kk.s);
         }
-        
+
         free(kk.s);
         gzclose(fp);
         ks_destroy(ks);

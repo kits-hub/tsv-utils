@@ -66,7 +66,7 @@ int view_main(int argc, char *argv[]){
                 fields = ksplit(&kt, '\t', &n);
                 kv.l   = 0;
                 kputs(kt.s, &kv);
-                for (i = 1; i < n; ++i) ksprintf(&kv, "\t%d", (int)round(atof(kt.s + fields[i])) );
+                for (i = 1; i < n; ++i) ksprintf(&kv, "\t%lld", (long long int)round(atof(kt.s + fields[i])) );
                 puts(kv.s);
 
             }else puts(kt.s);

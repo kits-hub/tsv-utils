@@ -33,8 +33,8 @@ int subcolumn_main(int argc, char *argv[]){
     int i, *fields, n, ret;
 
     gzFile fp;
-    if(key == 1){        
-        
+    if(key == 1){
+
         kputs(argv[optind + 1], &kt);
         fields = ksplit(&kt, ',', &n);
         for (i = 0; i < n; ++i){
@@ -51,8 +51,8 @@ int subcolumn_main(int argc, char *argv[]){
 
         fp = strcmp(argv[optind + 1], "-")? gzopen(argv[optind + 1], "r") : gzdopen(fileno(stdin), "r");
         if (fp) {
-            ks = ks_init(fp);            
-            while( ks_getuntil( ks, '\n', &kt, 0) >=  0){            
+            ks = ks_init(fp);
+            while( ks_getuntil( ks, '\n', &kt, 0) >=  0){
                 
                 k = kh_put(reg32, h, kt.s, &ret);
                 if(ret == 1){
@@ -61,7 +61,7 @@ int subcolumn_main(int argc, char *argv[]){
                 }else if(ret == 0){
                    fprintf(stderr, "[WARN]: ID %s repeat, will ignor.\n", kt.s);
                 }
-            
+
             }
             ks_destroy(ks);
             gzclose(fp);

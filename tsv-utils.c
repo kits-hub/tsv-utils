@@ -3,7 +3,7 @@
 
   tsv-utils command line interface.  
 
-  (c) 2018-2024 - LEI ZHANG
+  (c) 2018-2026 - LEI ZHANG
   Logic Informatics Co.,Ltd.
   zhanglei@logicinformatics.com
   
@@ -14,7 +14,9 @@
 #include <string.h>
 
 int agg_main(int argc, char *argv[]);
+int agg2_main(int argc, char *argv[]);
 int join_main(int argc, char *argv[]);
+int join2_main(int argc, char *argv[]);
 int bins_main(int argc, char *argv[]);
 int cut_main(int argc, char *argv[]);
 
@@ -64,17 +66,22 @@ int pairwise_main(int argc, char *argv[]);
 int convert_main(int argc, char *argv[]);
 int demux_main(int argc, char *argv[]);
 int skip_main(int argc, char *argv[]);
+int paste_main(int argc, char *argv[]);
+int comb_main(int argc, char *argv[]);
+int best_hit_main(int argc, char *argv[]);
 
 static int usage(){
     
     fprintf(stderr, "\n");
     fprintf(stderr, "Usage:   tsv-utils <command> <arguments>\n");
-    fprintf(stderr, "Version: 0.0.2\n\n");
+    fprintf(stderr, "Version: 0.0.3\n\n");
 
     fprintf(stderr, "Command:\n");
     fprintf(stderr, "      -- Combination\n");
     fprintf(stderr, "         agg            combinate multi-file.\n");
+    fprintf(stderr, "         agg2           combinate multi-file, using a list of file paths as input.\n");
     fprintf(stderr, "         join           join tables with primery key.\n");
+    fprintf(stderr, "         join2           join tables with primery key, , using a list of file paths as input.\n");
     fprintf(stderr, "\n");
 
     fprintf(stderr, "      -- Numeric data frame\n");
@@ -135,11 +142,14 @@ static int usage(){
     fprintf(stderr, "         head           print head line in collum manner.\n");
     fprintf(stderr, "         convert        convert specified collum to lowcase or uppercase.\n");
     fprintf(stderr, "         demux          demux file using specified collum elements.\n");
+    fprintf(stderr, "         paste          add a element from a list file with rolling way.\n");
+    fprintf(stderr, "         comb           add a element from a list file with combination way.\n");
+    fprintf(stderr, "         best_hit       get best hit for blast query. using query_id.\n");
 
     fprintf(stderr, "\n");
     
     fprintf(stderr, "\nLicenced:\n");
-    fprintf(stderr, "(c) 2018-2024 - LEI ZHANG\n");
+    fprintf(stderr, "(c) 2018-2026 - LEI ZHANG\n");
     fprintf(stderr, "Logic Informatics Co.,Ltd.\n");
     fprintf(stderr, "zhanglei@logicinformatics.com\n");
     fprintf(stderr, "\n");
@@ -157,7 +167,9 @@ int main(int argc, char *argv[]){
     else if (strcmp(argv[1], "norm") == 0) norm_main(argc - 1, argv + 1);
     else if (strcmp(argv[1], "stand") == 0) stand_main(argc - 1, argv + 1);
     else if (strcmp(argv[1], "agg") == 0) agg_main(argc - 1, argv + 1);
+    else if (strcmp(argv[1], "agg2") == 0) agg2_main(argc - 1, argv + 1);
     else if (strcmp(argv[1], "join") == 0) join_main(argc - 1, argv + 1);
+    else if (strcmp(argv[1], "join2") == 0) join2_main(argc - 1, argv + 1);
     else if (strcmp(argv[1], "annotation") == 0) annotation_main(argc - 1, argv + 1);
     else if (strcmp(argv[1], "links") == 0) links_main(argc - 1, argv + 1);
     else if (strcmp(argv[1], "associate") == 0) associate_main(argc - 1, argv + 1);
@@ -199,6 +211,9 @@ int main(int argc, char *argv[]){
     else if (strcmp(argv[1], "convert") == 0) convert_main(argc - 1, argv + 1);
     else if (strcmp(argv[1], "pairwise") == 0) pairwise_main(argc - 1, argv + 1);
     else if (strcmp(argv[1], "demux") == 0) demux_main(argc - 1, argv + 1);
+    else if (strcmp(argv[1], "paste") == 0) paste_main(argc - 1, argv + 1);
+    else if (strcmp(argv[1], "comb") == 0) comb_main(argc - 1, argv + 1);
+    else if (strcmp(argv[1], "best_hit") == 0) best_hit_main(argc - 1, argv + 1);
     else {
         fprintf(stderr, "[main] unrecognized command '%s'. Abort!\n", argv[1]);
         return 1;

@@ -10,7 +10,7 @@ KHASH_MAP_INIT_STR(bin, Bin)
 void bin_print(khash_t(bin) *h);
 void kh_bin_destroy(khash_t(bin) *h);
 
-static char *label     = "catalog";
+static char *label     = "entry";
 
 int bins_main(int argc, char *argv[]){
     

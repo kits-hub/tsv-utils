@@ -16,7 +16,7 @@ int nfilter_main(int argc, char *argv[]){
         fprintf(stderr, "\nUsage: tsv-utils nfilter <tsv> <value>\n\n");
         fprintf(stderr, "Options:\n");
         fprintf(stderr, "   -f  INT    fileld for compare. default: [2].\n");
-        fprintf(stderr, "   -l  FLAG   print line if: value larger than specified fields.\n\n");
+        fprintf(stderr, "   -l  FLAG   print line if: value larger or equal than specified fields.\n\n");
         return 1;
     
     }  

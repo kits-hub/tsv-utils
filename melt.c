@@ -4,6 +4,7 @@
 static int  n_sample;
 static int  R = 0;
 static char D = ';';
+static char *label = "feature";
 
 void dv_print (int n, double *dv){
 
@@ -24,9 +25,10 @@ void dv_zero (int n, double *dv){
 int melt_main(int argc, char *argv[]){
     
     int c;
-    while ((c = getopt(argc, argv, "d:r")) >= 0) {
+    while ((c = getopt(argc, argv, "l:d:r")) >= 0) {
         if (c == 'r') R = 1;
         else if (c == 'd') D = optarg[0];
+        else if (c == 'l') label = optarg;
 
     }
 
@@ -34,7 +36,8 @@ int melt_main(int argc, char *argv[]){
         fprintf(stderr, "\nUsage: tsv-utils melt [options] <bin-tab> <matrix>\n\n");
         fprintf(stderr, "Options:\n");
         fprintf(stderr, "  -r  round value to nearest intege;\n");
-        fprintf(stderr, "  -d  delimiter for bins, default [:]\n\n");
+        fprintf(stderr, "  -d  delimiter for bins, default [:]\n");
+        fprintf(stderr, "  -l  label for bins, default [\"feature\"]\n\n");
         return 1;
     }
 
@@ -61,7 +64,7 @@ int melt_main(int argc, char *argv[]){
                 ks_tokaux_t aux;
                 p = kstrtok(kt.s, "\t", &aux);
                 kt.s[aux.p - p] = '\0';
-                printf("#features\t%s\n", aux.p + 1);
+                printf("#%s\t%s\n", label, aux.p + 1);
                 kputs(aux.p + 1, &k_features);
                 ksplit(&k_features, '\t',  &n);
                 n_sample = n;

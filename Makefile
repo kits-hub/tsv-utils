@@ -11,7 +11,8 @@ OBJS=		kstring.o utils.o fastrand.o rank.o abundance.o stand.o norm.o trim.o \
 			submatrix.o add_headline.o melt.o distribution.o accumulation.o placehold.o \
 			join.o groupline.o ksort.o reorder.o uniq.o nlines.o cut.o stats.o view.o \
 			reshape.o unpack.o nfilter.o select.o dedup.o pretty.o shuffle.o strip.o \
-			split.o pad.o head.o pairwise.o convert.o demux.o skip.o tsv-utils.o
+			split.o pad.o head.o pairwise.o convert.o demux.o skip.o paste.o agg2.o  \
+			join2.o comb.o best_hit.o tsv-utils.o
 
 .SUFFIXES:.c .o
 .PHONY:all clean

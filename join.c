@@ -7,7 +7,7 @@ static kvec_t( const char* ) vs;
 static kvec_t(khash_t(map)*) repository;
 static kvec_t(int) sizes;
 static char  placehold = '-';
-static char *label = "catalog";
+static char *label = "entry";
 
 void print_values(kstring_t *title, int optind, int argc);
 
@@ -27,7 +27,7 @@ int join_main(int argc, char *argv[]){
         fprintf(stderr, "\nUsage: tsv-utils join [options] [text ...]\n\n");
         fprintf(stderr, "Options:\n");
         fprintf(stderr, "  -p CHAR  placehold for missing value, default: ['-']\n");
-        fprintf(stderr, "  -l STR   label for feature, default['catalog']\n");
+        fprintf(stderr, "  -l STR   label for feature, default['entry']\n");
         fprintf(stderr, "  -i       ignore duplicates id warn.;\n\n");
         return 1;
     }
